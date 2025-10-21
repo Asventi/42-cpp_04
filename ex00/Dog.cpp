@@ -12,9 +12,17 @@
 
 #include "Dog.hpp"
 
+#include <iostream>
+
+void	Dog::makeSound() const
+{
+	std::cout << "Dog sounds.\n";
+}
+
 Dog::Dog()
 {
 	_type = "Dog";
+	std::cout << "Dog constructor called.\n";
 }
 
 Dog::Dog(Dog const &e)
@@ -32,4 +40,5 @@ Dog &Dog::operator=(Dog const &e)
 
 Dog::~Dog()
 {
+	std::cout << "Dog destructor called.\n";
 }

@@ -12,9 +12,17 @@
 
 #include "Cat.hpp"
 
+#include <iostream>
+
+void	Cat::makeSound() const
+{
+	std::cout << "Cat sounds.\n";
+}
+
 Cat::Cat()
 {
 	_type = "Cat";
+	std::cout << "Cat constructor called.\n";
 }
 
 Cat::Cat(Cat const &e)
@@ -32,7 +40,7 @@ Cat &Cat::operator=(Cat const &e)
 
 Cat::~Cat()
 {
-
+	std::cout << "Cat destructor called.\n";
 }
 
 

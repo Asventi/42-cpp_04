@@ -20,6 +20,8 @@ class Animal
 protected:
 	std::string	_type;
 public:
+	virtual void	makeSound() const;
+
 	Animal();
 	Animal(Animal const &e);
 	Animal	&operator=(Animal const &e);

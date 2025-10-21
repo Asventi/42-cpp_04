@@ -17,6 +17,9 @@
 
 class Cat: public Animal
 {
+
+public:
+	virtual void	makeSound() const;
 	Cat();
 	Cat(Cat const &e);
 	Cat	&operator=(Cat const &e);

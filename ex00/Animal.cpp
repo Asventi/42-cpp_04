@@ -14,7 +14,15 @@
 
 #include "Animal.hpp"
 
-Animal::Animal(): _type("none") {}
+void	Animal::makeSound() const
+{
+	std::cout << "Animal sounds.\n";
+}
+
+Animal::Animal(): _type("none")
+{
+	std::cout << "Animal constructor called.\n";
+}
 
 Animal::Animal(Animal const &e): _type(e._type) {}
 
