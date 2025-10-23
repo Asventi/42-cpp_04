@@ -1,46 +1,46 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Animal.cpp                                         :+:      :+:    :+:   */
+/*   Ice.cpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: pjarnac <pjarnac@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/17 17:07:28 by pjarnac           #+#    #+#             */
-/*   Updated: 2025/10/17 17:07:28 by pjarnac          ###   ########.fr       */
+/*   Created: 2025/10/23 10:53:17 by pjarnac           #+#    #+#             */
+/*   Updated: 2025/10/23 10:53:17 by pjarnac          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "Ice.hpp"
+
 #include <iostream>
 
-#include "Animal.hpp"
-
-void	Animal::makeSound() const
+void Ice::use(ICharacter &target)
 {
-	std::cout << "Animal sounds.\n";
+	std::cout << " * shoots an ice bolt at " << target.getName() << " *\n";
 }
 
-Animal::Animal(): _type("none")
+AMateria	*Ice::clone() const
 {
-	std::cout << "Animal constructor called.\n";
+	return (new Ice(*this));
 }
 
-Animal::Animal(Animal const &e): _type(e._type) {}
+Ice::Ice(): AMateria::AMateria("ice")
+{
+}
 
-Animal	&Animal::operator=(Animal const &e)
+Ice::Ice(Ice const &e): AMateria::AMateria(e)
+{
+}
+
+Ice &Ice::operator=(Ice const &e)
 {
 	if (this == &e)
 		return (*this);
-	_type = e._type;
+	AMateria::operator=(e);
 	return (*this);
 }
 
-Animal::~Animal()
+Ice::~Ice()
 {
-	std::cout << "Animal destructor called." << std::endl;
-}
-
-std::string Animal::type() const
-{
-	return (_type);
 }
 

@@ -12,15 +12,15 @@
 
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 
-#include "Animal.hpp"
+#include "AAnimal.hpp"
 #include "Dog.hpp"
 #include "Cat.hpp"
 #include "doctest.h"
 
 TEST_CASE("Animal creation")
 {
-	Animal	*c = new Cat();
-	Animal	*d = new Dog();
+	AAnimal	*c = new Cat();
+	AAnimal	*d = new Dog();
 
 	c->makeSound();
 	d->makeSound();
@@ -32,7 +32,7 @@ TEST_CASE("Animal creation")
 TEST_CASE("Brain tests")
 {
 	std::cout << "\n\n\n\n";
-	Animal	*animals[10];
+	AAnimal	*animals[10];
 
 	for (int i = 0; i < 5; i++)
 		animals[i] = new Cat();

@@ -27,7 +27,7 @@ DEPS			=	$(patsubst %.cpp, $(BUILD_DIR)%.d, $(SRC))
 # ================ROOT================= #
 
 SRC				=	main.cpp \
-					Animal.cpp \
+					AAnimal.cpp \
 					Cat.cpp \
 					Dog.cpp \
 					Brain.cpp \
@@ -54,7 +54,7 @@ SYS_LIBS	:=	$(addprefix -l, $(SYS_LIBS))
 INCS_DIR	=	includes/
 INCLUDES	=	$(INCS_DIR) \
 				$(addprefix $(dir $(LIBS_PATH)), $(INCS_DIR)) \
-				$(dir $(LIBS_PATH)) /home/pjarnac/.local/include
+				$(dir $(LIBS_PATH)) /home/pjarnac/.local/include/
 
 # ===============CONFIGS=============== #
 

@@ -15,17 +15,17 @@
 
 # include <string>
 
-class Animal
+class AAnimal
 {
 protected:
 	std::string	_type;
 public:
 	virtual void	makeSound() const;
 
-	Animal();
-	Animal(Animal const &e);
-	Animal	&operator=(Animal const &e);
-	virtual ~Animal();
+	AAnimal();
+	AAnimal(AAnimal const &e);
+	AAnimal	&operator=(AAnimal const &e);
+	virtual ~AAnimal();
 
 	std::string	type() const;
 };

@@ -1,46 +1,45 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Animal.cpp                                         :+:      :+:    :+:   */
+/*   Cure.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: pjarnac <pjarnac@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/17 17:07:28 by pjarnac           #+#    #+#             */
-/*   Updated: 2025/10/17 17:07:28 by pjarnac          ###   ########.fr       */
+/*   Created: 2025/10/23 10:53:24 by pjarnac           #+#    #+#             */
+/*   Updated: 2025/10/23 10:53:24 by pjarnac          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "Cure.hpp"
+
 #include <iostream>
 
-#include "Animal.hpp"
-
-void	Animal::makeSound() const
+void Cure::use(ICharacter &target)
 {
-	std::cout << "Animal sounds.\n";
+	std::cout << " * heals " << target.getName() << "'s wounds *\n";
 }
 
-Animal::Animal(): _type("none")
+AMateria	*Cure::clone() const
 {
-	std::cout << "Animal constructor called.\n";
+	return (new Cure(*this));
 }
 
-Animal::Animal(Animal const &e): _type(e._type) {}
+Cure::Cure(): AMateria::AMateria("cure")
+{
+}
 
-Animal	&Animal::operator=(Animal const &e)
+Cure::Cure(Cure const &e): AMateria::AMateria(e)
+{
+}
+
+Cure &Cure::operator=(Cure const &e)
 {
 	if (this == &e)
 		return (*this);
-	_type = e._type;
+	AMateria::operator=(e);
 	return (*this);
 }
 
-Animal::~Animal()
+Cure::~Cure()
 {
-	std::cout << "Animal destructor called." << std::endl;
 }
-
-std::string Animal::type() const
-{
-	return (_type);
-}
-

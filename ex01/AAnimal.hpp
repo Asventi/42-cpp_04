@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Animal.cpp                                         :+:      :+:    :+:   */
+/*   Animal.hpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: pjarnac <pjarnac@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -10,37 +10,24 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <iostream>
+#ifndef ANIMAL_HPP
+# define ANIMAL_HPP
 
-#include "Animal.hpp"
+# include <string>
 
-void	Animal::makeSound() const
+class AAnimal
 {
-	std::cout << "Animal sounds.\n";
-}
+protected:
+	std::string	_type;
+public:
+	virtual void	makeSound() const;
 
-Animal::Animal(): _type("none")
-{
-	std::cout << "Animal constructor called.\n";
-}
+	AAnimal();
+	AAnimal(AAnimal const &e);
+	AAnimal	&operator=(AAnimal const &e);
+	virtual ~AAnimal();
 
-Animal::Animal(Animal const &e): _type(e._type) {}
+	std::string	type() const;
+};
 
-Animal	&Animal::operator=(Animal const &e)
-{
-	if (this == &e)
-		return (*this);
-	_type = e._type;
-	return (*this);
-}
-
-Animal::~Animal()
-{
-	std::cout << "Animal destructor called." << std::endl;
-}
-
-std::string Animal::type() const
-{
-	return (_type);
-}
-
+#endif

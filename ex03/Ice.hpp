@@ -1,33 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Animal.hpp                                         :+:      :+:    :+:   */
+/*   Ice.hpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: pjarnac <pjarnac@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/17 17:07:28 by pjarnac           #+#    #+#             */
-/*   Updated: 2025/10/17 17:07:28 by pjarnac          ###   ########.fr       */
+/*   Created: 2025/10/23 10:53:17 by pjarnac           #+#    #+#             */
+/*   Updated: 2025/10/23 10:53:17 by pjarnac          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef ANIMAL_HPP
-# define ANIMAL_HPP
+#ifndef ICE_HPP
+# define ICE_HPP
 
-# include <string>
+# include "AMateria.hpp"
 
-class Animal
+class Ice: public AMateria
 {
-protected:
-	std::string	_type;
 public:
-	virtual void	makeSound() const = 0;
-
-	Animal();
-	Animal(Animal const &e);
-	Animal	&operator=(Animal const &e);
-	virtual ~Animal();
-
-	std::string	type() const;
+	void	use(ICharacter &target);
+	AMateria	*clone() const;
+	Ice();
+	Ice(Ice const &e);
+	Ice	&operator=(Ice const &e);
+	virtual ~Ice();
 };
 
 #endif
