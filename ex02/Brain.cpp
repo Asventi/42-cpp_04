@@ -14,7 +14,7 @@
 
 #include <iostream>
 
-Brain::Brain() {};
+Brain::Brain() {std::cout << "brain constructor called.\n";};
 
 Brain::Brain(Brain const &e)
 {
@@ -33,7 +33,7 @@ Brain &Brain::operator=(Brain const &e)
 	return (*this);
 }
 
-Brain::~Brain() {};
+Brain::~Brain() {std::cout << "brain destructor called.\n";};
 
 
 

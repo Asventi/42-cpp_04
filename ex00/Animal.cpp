@@ -12,21 +12,21 @@
 
 #include <iostream>
 
-#include "AAnimal.hpp"
+#include "Animal.hpp"
 
-void	AAnimal::makeSound() const
+void	Animal::makeSound() const
 {
 	std::cout << "Animal sounds.\n";
 }
 
-AAnimal::AAnimal(): _type("none")
+Animal::Animal(): _type("none")
 {
 	std::cout << "Animal constructor called.\n";
 }
 
-AAnimal::AAnimal(AAnimal const &e): _type(e._type) {}
+Animal::Animal(Animal const &e): _type(e._type) {}
 
-AAnimal	&AAnimal::operator=(AAnimal const &e)
+Animal	&Animal::operator=(Animal const &e)
 {
 	if (this == &e)
 		return (*this);
@@ -34,12 +34,12 @@ AAnimal	&AAnimal::operator=(AAnimal const &e)
 	return (*this);
 }
 
-AAnimal::~AAnimal()
+Animal::~Animal()
 {
 	std::cout << "Animal destructor called." << std::endl;
 }
 
-std::string AAnimal::type() const
+std::string Animal::type() const
 {
 	return (_type);
 }
